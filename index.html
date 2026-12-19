@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chanarra Kawaii Loyalty ♡</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--pink:#ffdce9;
+--pink2:#f8bcd4;
+--lav:#e8ddff;
+--purple:#a88bd1;
+--cream:#fffaf4;
+--brown:#765b6b;
+--dark:#69465b;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+padding:22px 14px;
+font-family:Nunito,sans-serif;
+color:var(--dark);
+background:linear-gradient(145deg,#ffe7f0,#eee4ff,#fff0e9);
+min-height:100vh;
+}
+header{text-align:center;margin:12px auto 23px}
+.logo{font-size:39px}
+h1{
+font-size:27px;
+font-weight:900;
+margin:5px 0;
+color:#b66d91;
+}
+header p{font-size:12px;margin:5px;color:#987c9b}
+.card{
+max-width:440px;
+margin:auto;
+background:var(--cream);
+border:3px solid white;
+border-radius:27px;
+padding:20px 17px;
+box-shadow:0 12px 30px #b98aab35;
+position:relative;
+overflow:hidden;
+}
+.card:before{
+content:"♡";
+position:absolute;
+right:15px;top:8px;
+font-size:50px;
+color:#f9e2eb;
+}
+.tag{
+display:inline-block;
+background:#fce3ee;
+color:#b66d91;
+padding:5px 12px;
+border-radius:20px;
+font-size:10px;
+font-weight:900;
+}
+.top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-top:13px;
+}
+.username{font-size:19px;font-weight:900}
+.sub{font-size:11px;color:#aa91a0}
+.count{
+background:#eee4ff;
+padding:10px 13px;
+border-radius:16px;
+font-weight:900;
+color:#9576bd;
+}
+.progress{
+background:#f4eaf1;
+height:9px;
+border-radius:20px;
+overflow:hidden;
+margin:17px 0 5px;
+}
+.bar{
+height:100%;
+width:33.33%;
+background:linear-gradient(90deg,#f3a9c9,#bba1e9);
+border-radius:20px;
+}
+.progress-label{
+font-size:10px;
+color:#a28b9b;
+text-align:right;
+}
+.stamps{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:13px 9px;
+margin:24px 0;
+}
+.stamp{
+aspect-ratio:1;
+border:2px dashed #e8d7e4;
+border-radius:50%;
+background:#fff7fb;
+display:grid;
+place-items:center;
+font-size:21px;
+color:#d7c4d2;
+}
+.stamp.active{
+background:#ffe0ec;
+border:2px solid #f2b2cd;
+color:#bd7195;
+}
+.stamp.active:nth-child(even){background:#eee5ff;border-color:#d3c0f3}
+.heading{
+font-size:17px;
+font-weight:900;
+margin:22px 0 12px;
+}
+.reward{
+display:flex;
+align-items:center;
+gap:11px;
+padding:12px;
+border-radius:16px;
+background:#fff4f8;
+margin:9px 0;
+border:1px solid #f8e5ed;
+}
+.reward:nth-child(even){background:#f6f0ff;border-color:#eee4ff}
+.gift{
+width:40px;height:40px;
+display:grid;place-items:center;
+background:white;
+border-radius:13px;
+font-size:22px;
+}
+.reward-info{flex:1}
+.reward-info b{font-size:13px}
+.reward-info p{font-size:10px;color:#a38c9b;margin:3px 0}
+.status{font-size:9px;font-weight:900;color:#a77eb9}
+.terms{
+background:#f5edff;
+border-radius:17px;
+padding:14px;
+font-size:11px;
+line-height:1.8;
+margin-top:20px;
+}
+.terms b{font-size:13px}
+.terms ul{padding-left:17px;margin:6px 0}
+.footer{text-align:center;font-size:11px;margin:20px;color:#9b7d9b}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🧸🎀🐰</div>
+<h1>Chanarra Loyalty</h1>
+<p>♡ collect stamps, get cute rewards ♡</p>
+</header>
+
+<div class="card">
+<div class="tag">✿ YOUR LITTLE REWARD CARD ✿</div>
+
+<div class="top">
+<div>
+<div class="username">@customer</div>
+<div class="sub">My cute loyalty journey ♡</div>
+</div>
+<div class="count" id="count">0 / 15</div>
+</div>
+
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div class="progress-label">Your progress to happiness ✨</div>
+
+<div class="stamps" id="stamps"></div>
+
+<div class="heading">🎁 My Little Rewards</div>
+<div id="rewards"></div>
+
+<div class="terms">
+<b>🌷 Terms & Conditions</b>
+<ul>
+<li>Minimal pembelian Rp20.000 mendapat 1 stamp.</li>
+<li>Masa berlaku kartu 3 bulan sejak stamp pertama.</li>
+<li>Hadiah tidak dapat diuangkan atau dipindahtangankan.</li>
+<li>Stamp diberikan oleh admin setelah transaksi.</li>
+</ul>
+</div>
+</div>
+
+<div class="footer">
+Made with ♡ by Chanarra Store<br>
+Thank you for being our lovely customer! 🐻
+</div>
+
+<script>
+const demoStamp=5;
+const gifts=[
+{stamp:3,emoji:"🌷",name:"Diskon 5%"},
+{stamp:6,emoji:"🍓",name:"Cashback Rp2.000"},
+{stamp:10,emoji:"🎀",name:"Diskon Rp5.000"},
+{stamp:15,emoji:"🧸",name:"Free Random Apps",detail:"Durasi 7 hari"}
+];
+
+document.getElementById("count").textContent=demoStamp+" / 15";
+document.getElementById("bar").style.width=(demoStamp/15*100)+"%";
+
+const icons=["🐰","🧸","🌷","🍓","🐻","🎀","🌸","🐰","🧸","💗","🍒","🌷","🐻","🎀","⭐"];
+const stampBox=document.getElementById("stamps");
+
+for(let i=1;i<=15;i++){
+let s=document.createElement("div");
+s.className="stamp"+(i<=demoStamp?" active":"");
+s.textContent=i<=demoStamp?icons[i-1]:"♡";
+stampBox.appendChild(s);
+}
+
+const rewardBox=document.getElementById("rewards");
+gifts.forEach(g=>{
+let el=document.createElement("div");
+el.className="reward";
+el.innerHTML=`
+<div class="gift">${g.emoji}</div>
+<div class="reward-info">
+<b>${g.name}</b>
+<p>Stamp ke-${g.stamp}${g.detail?" · "+g.detail:""}</p>
+</div>
+<div class="status">${demoStamp>=g.stamp?"UNLOCKED":"LOCKED 🔒"}</div>`;
+rewardBox.appendChild(el);
+});
+</script>
+</body>
+</html>
