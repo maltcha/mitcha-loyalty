@@ -3,238 +3,507 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chanarra Kawaii Loyalty ♡</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chanarra Loyalty Club 🎀</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/html5-qrcode"></script>
+
 <style>
 :root{
---pink:#ffdce9;
---pink2:#f8bcd4;
---lav:#e8ddff;
---purple:#a88bd1;
---cream:#fffaf4;
---brown:#765b6b;
---dark:#69465b;
+  --pink:#ffdce9;
+  --pink2:#f8bcd4;
+  --lav:#e8ddff;
+  --purple:#a88bd1;
+  --cream:#fffaf4;
+  --brown:#76565b;
+  --dark:#69465b;
 }
 *{box-sizing:border-box}
 body{
-margin:0;
-padding:22px 14px;
-font-family:Nunito,sans-serif;
-color:var(--dark);
-background:linear-gradient(145deg,#ffe7f0,#eee4ff,#fff0e9);
-min-height:100vh;
+  margin:0;padding:22px 15px;
+  font-family:Nunito,sans-serif;
+  color:var(--dark);
+  background:linear-gradient(145deg,#ffe7f0,#eee4ff,#fff9e9);
+  min-height:100vh;
 }
-header{text-align:center;margin:12px auto 23px}
-.logo{font-size:39px}
-h1{
-font-size:27px;
-font-weight:900;
-margin:5px 0;
-color:#b66d91;
-}
-header p{font-size:12px;margin:5px;color:#987c9b}
+header{text-align:center;margin:12px auto 22px}
+.logo{font-size:38px}
+h1{font-size:26px;font-weight:900;margin:5px 0;color:#b66d91}
+header p{font-size:12px;color:#987c9b;margin:5px}
 .card{
-max-width:440px;
-margin:auto;
-background:var(--cream);
-border:3px solid white;
-border-radius:27px;
-padding:20px 17px;
-box-shadow:0 12px 30px #b98aab35;
-position:relative;
-overflow:hidden;
+  max-width:440px;margin:14px auto;
+  background:var(--cream);
+  border:3px solid white;border-radius:27px;
+  padding:20px 17px;
+  box-shadow:0 12px 30px #b98aab35;
+  position:relative;
 }
-.card:before{
-content:"♡";
-position:absolute;
-right:15px;top:8px;
-font-size:50px;
-color:#f9e2eb;
-}
+h2{font-size:19px;margin:4px 0 13px}
+h3{font-size:15px;margin:12px 0 8px}
 .tag{
-display:inline-block;
-background:#fce3ee;
-color:#b66d91;
-padding:5px 12px;
-border-radius:20px;
-font-size:10px;
-font-weight:900;
+  display:inline-block;background:#fce3ee;color:#b66d91;
+  padding:5px 12px;border-radius:20px;
+  font-size:11px;font-weight:900;
 }
+input{
+  width:100%;padding:13px;margin:6px 0;
+  border:2px solid #f3d9e7;border-radius:13px;
+  background:white;color:var(--dark);
+  font:inherit;outline:none;
+}
+input:focus{border-color:#d99bbb}
+button{
+  border:0;border-radius:14px;padding:12px 16px;
+  font:inherit;font-weight:900;cursor:pointer;
+  background:#edb6d0;color:#70485f;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+.primary{width:100%;margin-top:8px;background:#eaaac8}
+.secondary{background:#e9defb;color:#765c94}
+.small{font-size:12px;padding:8px 12px}
+.link{
+  background:none;color:#ae7194;padding:7px;
+  text-decoration:underline;font-size:12px;
+}
+.hidden{display:none!important}
+.muted{font-size:12px;color:#a18a9c}
+.center{text-align:center}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
 .top{
-display:flex;
-align-items:center;
-justify-content:space-between;
-margin-top:13px;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;margin-bottom:12px;
 }
 .username{font-size:19px;font-weight:900}
-.sub{font-size:11px;color:#aa91a0}
 .count{
-background:#eee4ff;
-padding:10px 13px;
-border-radius:16px;
-font-weight:900;
-color:#9576bd;
+  background:#f3eaff;padding:12px;border-radius:16px;
+  text-align:center;font-weight:900;color:#9576bd;
 }
-.progress{
-background:#f4eaf1;
-height:9px;
-border-radius:20px;
-overflow:hidden;
-margin:17px 0 5px;
-}
-.bar{
-height:100%;
-width:33.33%;
-background:linear-gradient(90deg,#f3a9c9,#bba1e9);
-border-radius:20px;
-}
-.progress-label{
-font-size:10px;
-color:#a28b9b;
-text-align:right;
-}
+.count strong{font-size:29px;display:block}
 .stamps{
-display:grid;
-grid-template-columns:repeat(5,1fr);
-gap:13px 9px;
-margin:24px 0;
+  display:grid;grid-template-columns:repeat(5,1fr);
+  gap:9px;margin:17px 0;
 }
 .stamp{
-aspect-ratio:1;
-border:2px dashed #e8d7e4;
-border-radius:50%;
-background:#fff7fb;
-display:grid;
-place-items:center;
-font-size:21px;
-color:#d7c4d2;
+  aspect-ratio:1;border-radius:50%;
+  background:#f5eaf5;border:2px dashed #d9b8d4;
+  display:flex;align-items:center;justify-content:center;
+  font-size:23px;
 }
-.stamp.active{
-background:#ffe0ec;
-border:2px solid #f2b2cd;
-color:#bd7195;
+.stamp.filled{
+  background:#ffe0eb;border:2px solid #edacc8;
 }
-.stamp.active:nth-child(even){background:#eee5ff;border-color:#d3c0f3}
-.heading{
-font-size:17px;
-font-weight:900;
-margin:22px 0 12px;
+.progress{
+  height:11px;background:#f1e6f0;
+  border-radius:20px;overflow:hidden;margin:10px 0;
+}
+.progress div{
+  height:100%;background:#e9a9ca;border-radius:20px;
 }
 .reward{
-display:flex;
-align-items:center;
-gap:11px;
-padding:12px;
-border-radius:16px;
-background:#fff4f8;
-margin:9px 0;
-border:1px solid #f8e5ed;
+  background:white;border:1px solid #f1dfeb;
+  padding:11px;border-radius:14px;margin:8px 0;
 }
-.reward:nth-child(even){background:#f6f0ff;border-color:#eee4ff}
-.gift{
-width:40px;height:40px;
-display:grid;place-items:center;
-background:white;
-border-radius:13px;
-font-size:22px;
+.reward strong{display:block;font-size:13px}
+.reward span{font-size:11px;color:#9a8497}
+.reward button{margin-top:7px}
+hr{border:0;border-top:1px dashed #ead5e4;margin:16px 0}
+#qr{display:flex;justify-content:center;margin:15px auto}
+#reader{width:100%;overflow:hidden;border-radius:14px}
+.notice{
+  background:#fff0f5;padding:12px;border-radius:13px;
+  font-size:12px;margin:10px 0;
 }
-.reward-info{flex:1}
-.reward-info b{font-size:13px}
-.reward-info p{font-size:10px;color:#a38c9b;margin:3px 0}
-.status{font-size:9px;font-weight:900;color:#a77eb9}
-.terms{
-background:#f5edff;
-border-radius:17px;
-padding:14px;
-font-size:11px;
-line-height:1.8;
-margin-top:20px;
+.history-item{
+  font-size:12px;padding:9px 0;
+  border-bottom:1px dashed #eee0e9;
 }
-.terms b{font-size:13px}
-.terms ul{padding-left:17px;margin:6px 0}
-.footer{text-align:center;font-size:11px;margin:20px;color:#9b7d9b}
+footer{text-align:center;font-size:11px;color:#a18a9c;margin:25px}
 </style>
 </head>
+
 <body>
 
 <header>
-<div class="logo">🧸🎀🐰</div>
-<h1>Chanarra Loyalty</h1>
-<p>♡ collect stamps, get cute rewards ♡</p>
+  <div class="logo">🧸🎀🍓</div>
+  <h1>Chanarra Loyalty Club</h1>
+  <p>Collect stamps, get cute rewards ♡</p>
 </header>
 
-<div class="card">
-<div class="tag">✿ YOUR LITTLE REWARD CARD ✿</div>
+<section class="card" id="authBox">
+  <div class="center">
+    <span class="tag">WELCOME CUTIE ♡</span>
+    <h2 id="authTitle">Login Member</h2>
+    <p class="muted">Masuk untuk melihat kartu loyalty kamu.</p>
+  </div>
 
-<div class="top">
-<div>
-<div class="username">@customer</div>
-<div class="sub">My cute loyalty journey ♡</div>
-</div>
-<div class="count" id="count">0 / 15</div>
-</div>
+  <div id="registerFields" class="hidden">
+    <input id="fullName" placeholder="Nama lengkap">
+    <input id="username" placeholder="Username">
+  </div>
 
-<div class="progress"><div class="bar" id="bar"></div></div>
-<div class="progress-label">Your progress to happiness ✨</div>
+  <input id="email" type="email" placeholder="Email">
+  <input id="password" type="password" placeholder="Password">
 
-<div class="stamps" id="stamps"></div>
+  <button class="primary" id="authButton" onclick="submitAuth()">Login ♡</button>
 
-<div class="heading">🎁 My Little Rewards</div>
-<div id="rewards"></div>
+  <div class="center">
+    <button class="link" id="switchAuth" onclick="toggleAuth()">Belum punya akun? Daftar di sini</button>
+  </div>
 
-<div class="terms">
-<b>🌷 Terms & Conditions</b>
-<ul>
-<li>Minimal pembelian Rp20.000 mendapat 1 stamp.</li>
-<li>Masa berlaku kartu 3 bulan sejak stamp pertama.</li>
-<li>Hadiah tidak dapat diuangkan atau dipindahtangankan.</li>
-<li>Stamp diberikan oleh admin setelah transaksi.</li>
-</ul>
-</div>
-</div>
+  <div class="notice">
+    🎀 Daftar menggunakan email dan password milikmu sendiri.
+  </div>
+</section>
 
-<div class="footer">
-Made with ♡ by Chanarra Store<br>
-Thank you for being our lovely customer! 🐻
-</div>
+<section class="card hidden" id="customerBox">
+  <div class="top">
+    <div>
+      <span class="tag">MEMBER CARD ♡</span>
+      <div class="username" id="memberName">Cutie</div>
+      <div class="muted">Chanarra Store</div>
+    </div>
+    <button class="secondary small" onclick="logout()">Logout</button>
+  </div>
+
+  <div class="count">
+    <strong id="stampCount">0 / 15</strong>
+    STAMPS COLLECTED 🍓
+  </div>
+
+  <div class="stamps" id="stampGrid"></div>
+
+  <div class="progress"><div id="progressBar"></div></div>
+
+  <div class="notice" id="expiryInfo"></div>
+
+  <hr>
+  <h3 class="center">Your Personal QR Code ♡</h3>
+  <div id="qr"></div>
+  <p class="muted center">Tunjukkan QR ini kepada admin setelah transaksi.</p>
+
+  <hr>
+  <h3>🎁 My Rewards</h3>
+  <div id="customerRewards"></div>
+
+  <hr>
+  <h3>📖 Riwayat Stamp</h3>
+  <div id="history"></div>
+</section>
+
+<section class="card hidden" id="adminBox">
+  <div class="top">
+    <div>
+      <span class="tag">ADMIN PANEL ♡</span>
+      <h2>Chanarra Admin</h2>
+    </div>
+    <button class="secondary small" onclick="logout()">Logout</button>
+  </div>
+
+  <h3>📷 Scan QR Member</h3>
+  <div id="reader"></div>
+  <button class="secondary primary" onclick="startScanner()">Mulai Scan Kamera</button>
+  <button class="link" onclick="stopScanner()">Stop Kamera</button>
+
+  <hr>
+  <h3>Atau masukkan kode QR</h3>
+  <input id="manualQR" placeholder="Masukkan kode QR pelanggan">
+  <button class="primary" onclick="findCustomer()">Cari Member</button>
+
+  <div id="adminCustomer" class="hidden">
+    <hr>
+    <span class="tag">MEMBER DITEMUKAN ♡</span>
+    <h2 id="adminName"></h2>
+    <p class="muted" id="adminStatus"></p>
+    <div class="count">
+      <strong id="adminCount">0 / 15</strong>
+      STAMPS
+    </div>
+
+    <h3>Tambah Stamp</h3>
+    <input id="amount" type="number" min="0" placeholder="Nominal transaksi (contoh 20000)">
+    <button class="primary" onclick="addStamp()">Tambah 1 Stamp ♡</button>
+
+    <hr>
+    <h3>🎁 Klaim Reward</h3>
+    <div id="adminRewards"></div>
+  </div>
+</section>
+
+<footer>Made with ♡ for Chanarra Store</footer>
 
 <script>
-const demoStamp=5;
-const gifts=[
-{stamp:3,emoji:"🌷",name:"Diskon 5%"},
-{stamp:6,emoji:"🍓",name:"Cashback Rp2.000"},
-{stamp:10,emoji:"🎀",name:"Diskon Rp5.000"},
-{stamp:15,emoji:"🧸",name:"Free Random Apps",detail:"Durasi 7 hari"}
+const SUPABASE_URL = "https://bvapjuyoivvgkvmxzprt.supabase.co";
+const SUPABASE_KEY = "sb_publishable_x_I8YPpTW44CFRjveb9b0Q_zHIrgwAU";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentUser = null;
+let currentCustomer = null;
+let isRegister = false;
+let scanner = null;
+let scanning = false;
+
+const rewards = [
+  {stamp:3,name:"Diskon 5%"},
+  {stamp:6,name:"Cashback Rp2.000"},
+  {stamp:10,name:"Diskon Rp5.000"},
+  {stamp:15,name:"Free Random Apps 7 hari"}
 ];
 
-document.getElementById("count").textContent=demoStamp+" / 15";
-document.getElementById("bar").style.width=(demoStamp/15*100)+"%";
-
-const icons=["🐰","🧸","🌷","🍓","🐻","🎀","🌸","🐰","🧸","💗","🍒","🌷","🐻","🎀","⭐"];
-const stampBox=document.getElementById("stamps");
-
-for(let i=1;i<=15;i++){
-let s=document.createElement("div");
-s.className="stamp"+(i<=demoStamp?" active":"");
-s.textContent=i<=demoStamp?icons[i-1]:"♡";
-stampBox.appendChild(s);
+function el(id){return document.getElementById(id)}
+function safe(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[c]);
+}
+function show(id){
+  ["authBox","customerBox","adminBox"].forEach(x=>el(x).classList.add("hidden"));
+  el(id).classList.remove("hidden");
+}
+function message(error){
+  alert(error?.message || String(error));
 }
 
-const rewardBox=document.getElementById("rewards");
-gifts.forEach(g=>{
-let el=document.createElement("div");
-el.className="reward";
-el.innerHTML=`
-<div class="gift">${g.emoji}</div>
-<div class="reward-info">
-<b>${g.name}</b>
-<p>Stamp ke-${g.stamp}${g.detail?" · "+g.detail:""}</p>
-</div>
-<div class="status">${demoStamp>=g.stamp?"UNLOCKED":"LOCKED 🔒"}</div>`;
-rewardBox.appendChild(el);
+function toggleAuth(){
+  isRegister=!isRegister;
+  el("registerFields").classList.toggle("hidden",!isRegister);
+  el("authTitle").textContent=isRegister?"Daftar Member":"Login Member";
+  el("authButton").textContent=isRegister?"Daftar Sekarang ♡":"Login ♡";
+  el("switchAuth").textContent=isRegister?
+    "Sudah punya akun? Login":"Belum punya akun? Daftar di sini";
+}
+
+async function submitAuth(){
+  const email=el("email").value.trim();
+  const password=el("password").value;
+  if(!email||!password)return alert("Isi email dan password dulu ya.");
+
+  if(isRegister){
+    const full_name=el("fullName").value.trim();
+    const username=el("username").value.trim();
+    if(!full_name||!username)return alert("Nama dan username wajib diisi.");
+
+    const {data,error}=await db.auth.signUp({
+      email,password,
+      options:{data:{full_name,username}}
+    });
+    if(error)return message(error);
+
+    if(!data.session){
+      alert("Pendaftaran berhasil! Silakan cek email untuk verifikasi, lalu login.");
+    }else{
+      alert("Akun berhasil dibuat! ♡");
+    }
+  }else{
+    const {error}=await db.auth.signInWithPassword({email,password});
+    if(error)return message(error);
+  }
+}
+
+async function logout(){
+  await stopScanner();
+  await db.auth.signOut();
+}
+
+async function loadApp(){
+  const {data:{session}}=await db.auth.getSession();
+  currentUser=session?.user || null;
+
+  if(!currentUser){
+    currentCustomer=null;
+    show("authBox");
+    return;
+  }
+
+  const {data:isAdmin,error:adminError}=await db.rpc("is_loyalty_admin");
+  if(adminError)return message(adminError);
+
+  if(isAdmin){
+    show("adminBox");
+    return;
+  }
+
+  await loadCustomer();
+}
+
+async function loadCustomer(){
+  const {data,error}=await db.from("customers")
+    .select("*").eq("user_id",currentUser.id).maybeSingle();
+
+  if(error)return message(error);
+  if(!data){
+    alert("Data kartu belum tersedia. Silakan hubungi admin.");
+    return;
+  }
+
+  currentCustomer=data;
+  show("customerBox");
+  renderCustomer();
+
+  const [{data:history,error:historyError},{data:claims,error:claimsError}]=await Promise.all([
+    db.from("stamp_history").select("*").eq("customer_id",data.id).order("created_at",{ascending:false}),
+    db.from("reward_claims").select("*").eq("customer_id",data.id)
+  ]);
+
+  if(historyError)return message(historyError);
+  if(claimsError)return message(claimsError);
+
+  el("history").innerHTML=history.length?history.map(item=>
+    `<div class="history-item">🍓 Rp${Number(item.amount).toLocaleString("id-ID")} — +${item.stamps_added} stamp<br><span class="muted">${new Date(item.created_at).toLocaleString("id-ID")}</span></div>`
+  ).join(""):"<p class='muted'>Belum ada riwayat stamp.</p>";
+
+  renderRewards(data,claims,false);
+}
+
+function renderCustomer(){
+  const c=currentCustomer;
+  const count=Number(c.stamp_count)||0;
+  el("memberName").textContent=c.full_name||c.username;
+  el("stampCount").textContent=count+" / 15";
+  el("progressBar").style.width=Math.min(count/15*100,100)+"%";
+
+  el("stampGrid").innerHTML=Array.from({length:15},(_,i)=>
+    `<div class="stamp ${i<count?"filled":""}">${i<count?"🍓":"♡"}</div>`
+  ).join("");
+
+  el("expiryInfo").textContent=c.expires_at?
+    "🎀 Berlaku sampai: "+new Date(c.expires_at).toLocaleDateString("id-ID"):
+    "🎀 Masa berlaku 3 bulan dimulai saat stamp pertama didapat.";
+
+  el("qr").innerHTML="";
+  new QRCode(el("qr"),{
+    text:c.qr_code,width:180,height:180,
+    colorDark:"#76565b",colorLight:"#fffaf4"
+  });
+}
+
+function renderRewards(customer,claims,isAdmin){
+  const claimed=new Set((claims||[]).map(x=>Number(x.reward_stamp)));
+  const count=Number(customer.stamp_count)||0;
+  const html=rewards.map(r=>{
+    const done=claimed.has(r.stamp);
+    const eligible=count>=r.stamp;
+    return `<div class="reward">
+      <strong>🎁 ${r.name}</strong>
+      <span>Hadiah pada ${r.stamp} stamp</span><br>
+      ${done?
+        `<span>✓ Sudah diklaim</span>`:
+        eligible?
+          (isAdmin?`<button class="small" onclick="claimReward(${r.stamp})">Tandai diklaim</button>`:`<span>Sudah bisa diklaim! Tunjukkan ke admin.</span>`):
+          `<span>Belum tercapai</span>`
+      }
+    </div>`;
+  }).join("");
+
+  if(isAdmin)el("adminRewards").innerHTML=html;
+  else el("customerRewards").innerHTML=html;
+}
+
+async function startScanner(){
+  if(!window.Html5Qrcode)return alert("Scanner belum bisa dimuat.");
+  if(scanning)return;
+
+  scanner=new Html5Qrcode("reader");
+  try{
+    scanning=true;
+    await scanner.start(
+      {facingMode:"environment"},
+      {fps:10,qrbox:{width:230,height:230}},
+      async decodedText=>{
+        await stopScanner();
+        el("manualQR").value=decodedText;
+        await findCustomer();
+      },
+      ()=>{}
+    );
+  }catch(e){
+    scanning=false;
+    message(e);
+  }
+}
+
+async function stopScanner(){
+  if(scanner&&scanning){
+    try{await scanner.stop();}catch(e){}
+    try{await scanner.clear();}catch(e){}
+  }
+  scanner=null;
+  scanning=false;
+}
+
+async function findCustomer(){
+  const qr=el("manualQR").value.trim();
+  if(!qr)return alert("Masukkan kode QR dulu.");
+
+  const {data,error}=await db.from("customers")
+    .select("id,username,full_name,stamp_count,expires_at,active,qr_code")
+    .eq("qr_code",qr).maybeSingle();
+
+  if(error)return message(error);
+  if(!data)return alert("Member tidak ditemukan.");
+
+  currentCustomer=data;
+  const {data:claims,error:claimError}=await db.from("reward_claims")
+    .select("*").eq("customer_id",data.id);
+  if(claimError)return message(claimError);
+
+  el("adminCustomer").classList.remove("hidden");
+  el("adminName").textContent=data.full_name+" (@"+data.username+")";
+  el("adminCount").textContent=data.stamp_count+" / 15";
+  el("adminStatus").textContent=data.active?
+    "Aktif · Berlaku sampai "+(data.expires_at?new Date(data.expires_at).toLocaleDateString("id-ID"):"stamp pertama"):
+    "Kartu tidak aktif";
+
+  renderRewards(data,claims,true);
+}
+
+async function addStamp(){
+  if(!currentCustomer)return;
+  const amount=Number(el("amount").value);
+  if(!amount||amount<20000)return alert("Minimal transaksi Rp20.000.");
+
+  if(!confirm("Tambahkan 1 stamp untuk transaksi Rp"+amount.toLocaleString("id-ID")+"?"))return;
+
+  const {data,error}=await db.rpc("award_loyalty_stamp",{
+    p_customer_id:currentCustomer.id,
+    p_amount:amount
+  });
+  if(error)return message(error);
+
+  alert("Berhasil! Stamp pelanggan sekarang: "+data.stamp_count+" ♡");
+  el("amount").value="";
+  await findCustomer();
+}
+
+async function claimReward(stamp){
+  if(!currentCustomer)return;
+  const reward=rewards.find(r=>r.stamp===stamp);
+  if(!reward)return;
+
+  if(!confirm("Konfirmasi klaim "+reward.name+"?"))return;
+
+  const {data,error}=await db.rpc("claim_loyalty_reward",{
+    p_customer_id:currentCustomer.id,
+    p_reward_stamp:stamp
+  });
+  if(error)return message(error);
+
+  alert("Hadiah berhasil ditandai sudah diklaim! ♡");
+  await findCustomer();
+}
+
+db.auth.onAuthStateChange((_event,session)=>{
+  currentUser=session?.user||null;
+  setTimeout(loadApp,0);
 });
+
+loadApp();
 </script>
 </body>
 </html>
